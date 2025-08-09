@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package balance;
+
+service BalanceService {
+  rpc UpdateBalance(UpdateBalanceRequest) returns (BalanceResponse);
+  rpc StartTransaction(TransactionRequest) returns (TransactionResponse);
+  rpc CommitTransaction(TransactionIdRequest) returns (TransactionStatusResponse);
+  rpc CancelTransaction(TransactionIdRequest) returns (TransactionStatusResponse);
+}
+
+message UpdateBalanceRequest {
+  int32 user_id = 1;
+  float current_delta = 2;
+  float max_delta = 3;
+}
+
+message BalanceResponse {
+  int32 user_id = 1;
+  float current_balance = 2;
+  float max_balance = 3;
+}
+
+message TransactionRequest {
+  int32 user_id = 1;
+  float amount = 2;
+  string service_token = 3;
+  int32 timeout = 4;
+}
+
+message TransactionResponse {
+  string transaction_id = 1;
+  int32 user_id = 2;
+  float amount = 3;
+  string expires_at = 4;
+}
+
+message TransactionIdRequest {
+  string transaction_id = 1;
+}
+
+message TransactionStatusResponse {
+  string status = 1;
+}
